@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema-Agroinversiones chota</title>
+  <style>
+   /* =============================================================
+   ✅ styles.css — Estilos bonitos tipo SUNAT + adaptado a Android
+   ✅ Totalmente RESPONSIVE
+   ✅ Explicado línea por línea
+   ✅ Compatible con tu HTML EXACTO
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   VARIABLES GLOBALES (COLORES + TIPOGRAFÍAS)
+   ------------------------------------------------------------- */
+:root {
+  --papel: #f7e7c1;              /* Color principal tipo papel SUNAT */
+  --papel-light: #fff2cf;        /* Variante más clara del papel */
+  --borde: #3a3a3a;              /* Bordes estilo comprobante */
+  --texto: #222;                 /* Texto principal */
+  --texto-sec: #555;             /* Texto secundario */
+  --titulo: #b80000;             /* Rojo SUNAT clásico */
+  --azul-sunat: #003f85;         /* Azul SUNAT institución */
+  --font-main: "Times New Roman", serif;     /* Estilo comprobante */
+  --font-mono: "Courier New", monospace;     /* Para valores numéricos */
+  --radius: 6px;                 /* Bordes suaves */
+}
+
+/* -------------------------------------------------------------
+   RESET GENERAL (limpia estilos del navegador)
+   ------------------------------------------------------------- */
+* {
+  margin: 0;                     /* Evita márgenes por defecto */
+  padding: 0;                    /* Evita padding por defecto */
+  box-sizing: border-box;        /* Hace que el tamaño sea real y controlado */
+}
+body {
+  background: #40E0D0;
+  font-family: var(--font-main);  /* Estilo comprobante */
+  color: blue;
+  padding: 18px;                  /* Separación del borde de pantalla */
+
+}
+
+/* -------------------------------------------------------------
+   CONTENEDOR PRINCIPAL
+   ------------------------------------------------------------- */
+.wrap {
+  max-width: 900px;              /* Para que se vea bien en PC */
+  margin: auto;                  /* Centrado */
+  padding: 10px;                 /* Espaciado interno */
+}
+
+/* -------------------------------------------------------------
+   ENCABEZADO PRINCIPAL
+   ------------------------------------------------------------- */
+header h1 {
+  font-size: 22px;               /* Tamaño moderado */
+  color: var(--titulo);          /* Rojo SUNAT */
+  text-align: center;            /* Centrado */
+  font-family: var(--font-mono); /* Comprobante puro */
+  margin-bottom: 6px;            /* Separación */
+}
+header .muted {
+  text-align: center;            /* Centrado */
+  font-size: 13px;               /* Pequeño */
+  color: blue;    /* Gris suave */
+  margin-bottom: 12px;           /* Separación */
+}
+
+/* -------------------------------------------------------------
+   TARJETAS (CARD) — estilo comprobante bonito
+   ------------------------------------------------------------- */
+.card {
+  background: var(--papel);      /* Fondo tipo papel */
+  border: 2px solid var(--borde);/* Borde comprobante */
+  padding: 16px;                 /* Espacio interno */
+  border-radius: var(--radius);  /* Bordes suaves */
+  margin-bottom: 20px;           /* Separación */
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1); /* Sombra ligera */
+
+}
+
+/* -------------------------------------------------------------
+   GRID DE FORMULARIO
+   ------------------------------------------------------------- */
+.grid {
+  display: grid;                     /* Activar cuadrícula */
+  grid-template-columns: repeat(3,1fr); /* 3 columnas iguales */
+  gap: 14px;                         /* Separación entre columnas */
+}
+.full {
+  grid-column: span 3;               /* Toma todo el ancho */
+}
+
+/* -------------------------------------------------------------
+   LABELS
+   ------------------------------------------------------------- */
+label {
+  color: blue;           /* Gris suave */
+  font-size: 14px;                   /* Tamaño estándar */
+  margin-bottom: 4px;                /* Separación con input */
+  display: block;                    /* Siempre en bloque */
+  font-weight: bold;                 /* Un poco más visible */
+}
+
+/* -------------------------------------------------------------
+   INPUTS / SELECTS — SUNAT MODERNO
+   ------------------------------------------------------------- */
+input[type="text"], input[type="date"], select, input[type="number"] {
+  width: 100%;                       /* Ocupa el total del cuadro */
+  padding: 8px 10px;                 /* Espaciado interno */
+  border: 1px solid var(--borde);    /* Borde oscuro */
+  border-radius: var(--radius);      /* Bordes suaves */
+  background: #fff8e6;               /* Fondo papel claro */
+  font-family: var(--font-mono);     /* Monoespaciado tipo SUNAT */
+  font-size: 14px;                   /* Tamaño legible */
+}
+input:focus, select:focus {
+  outline: 2px solid var(--azul-sunat); /* Resaltado con azul SUNAT */
+  background: white;                 /* Fondo se aclara */
+}
+
+/* -------------------------------------------------------------
+   TABLA DE ITEMS
+   ------------------------------------------------------------- */
+#itemsTable {
+  width: 100%;                       /* Ocupa todo el ancho */
+  border-collapse: collapse;         /* Bordes unidos */
+  margin-top: 10px;                  /* Separación */
+  border: 2px solid var(--borde);    /* Marco tabla */
+  background: var(--papel);          /* Fondo comprobante */
+  font-family: var(--font-mono);     /* Estilo SUNAT */
+}
+#itemsTable th {
+  background: #e6d6b0;               /* Cabecera SUNAT */
+  border-bottom: 2px solid var(--borde);
+  padding: 6px;                      /* Espaciado */
+  font-size: 14px;
+}
+#itemsTable td {
+  border-bottom: 1px solid var(--borde);
+  border-right: 1px solid var(--borde);
+  padding: 6px;
+  font-size: 14px;
+}
+#itemsTable input {
+  width: 100%;                       /* Inputs dentro de celdas */
+  background: transparent;           /* Fondo transparente estilo comprobante */
+  border: none;                      /* Sin borde */
+  font-family: var(--font-mono);
+}
+.right {
+  text-align: right;                 /* Números alineados a la derecha */
+}
+.small { width: 80px; }              /* Columnas angostas */
+
+/* -------------------------------------------------------------
+   BOTONES PRINCIPALES
+   ------------------------------------------------------------- */
+button {
+  background: var(--azul-sunat);     /* Azul SUNAT */
+  color: white;                      /* Texto blanco */
+  border: 2px solid var(--borde);    /* Borde comprobante */
+  padding: 10px 14px;                /* Tamaño cómodo */
+  border-radius: var(--radius);      /* Bordes suaves */
+  font-size: 14px;                   /* Tamaño legible */
+  font-weight: bold;
+  cursor: pointer;                   /* Manito */
+}
+button:hover {
+  background: #005fcc;               /* Azul más intenso */
+}
+button.secondary {
+  background: #e0e0e0;               /* Gris claro */
+  color: #000;                       /* Texto negro */
+}
+.btn-print {
+  background: #0f766e;               /* Verde profesional */
+  color: white;
+}
+
+/* -------------------------------------------------------------
+   ÁREA DEL COMPROBANTE GENERADO
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Sistema-Agroinversiones chota</h1>
+      
+    </header>
+
+    <div class="card">
+      <form id="mainForm" onsubmit="return false">
+        <div class="grid">
+          <div>
+            <label>Cliente</label>
+            <input id="cliente" type="text" placeholder="Nombre del cliente" required />
+          </div>
+          <div>
+            <label>Documento (DNI / RUC)</label>
+            <input id="documento" type="text" placeholder="DNI / RUC" />
+          </div>
+          <div>
+            <label>Fecha</label>
+            <input id="fecha" type="date" />
+          </div>
+
+          <div>
+            <label>Vendedor</label>
+            <input id="vendedor" type="text" placeholder="Nombre del vendedor" />
+          </div>
+          <div>
+            <label>Condición</label>
+            <select id="condicion">
+              <option value="CONTADO">CONTADO</option>
+              <option value="CREDITO">CREDITO</option>
+            </select>
+          </div>
+          <div>
+            <label>Tipo de comprobante</label>
+            <select id="tipo">
+              <option value="BOLETA">Boleta</option>
+              <option value="FACTURA">Factura</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label>Items</label>
+            <div style="overflow:auto">
+              <table id="itemsTable">
+                <thead>
+                  <tr>
+                    <th class="small">Código</th>
+                    <th>Descripción</th>
+                    <th class="small">Cant.</th>
+                    <th class="small">U.Med</th>
+                    <th class="small">Precio</th>
+                    <th class="small">Importe</th>
+                    <th class="small">Acción</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div style="margin-top:8px;display:flex;gap:8px">
+              <button id="addItem">Agregar</button>
+              <button class="secondary" id="clearItems">Limpiar </button>
+            </div>
+          </div>
+
+          <div class="full actions">
+            <div style="flex:1">
+              <label>Observaciones (opcional)</label>
+              <input id="observ" type="text" placeholder="Observaciones" />
+            </div>
+            <div style="width:220px">
+              <label>Número de comprobante</label>
+              <input id="numero" type="text" placeholder="0001-00001234" />
+            </div>
+          </div>
+
+        </div>
+
+        <div class="totalbox">
+          <div class="totals">
+            <div><span>Subtotal</span><span id="subtotal">0.00</span></div>
+            <div><span>IGV (18%)</span><span id="igv">0.00</span></div>
+            <div style="font-weight:700"><span>Total</span><span id="total">0.00</span></div>
+            <div class="note"><small id="totalEnLetras">Cero con 00/100</small></div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button id="generar">Generar comprobante</button>
+              <button class="secondary" id="guardarLocal">Guardar local</button>
+              <button class="secondary" id="cargarLocal">Cargar último</button>
+              <button class="secondary" id="limpiarForm">Limpiar formulario</button>
+            </div>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="card receipt" id="receiptArea" style="display:none">
+      <h3 id="recTitle">COMPROBANTE</h3>
+      <div class="muted" style="text-align:center">Empresa: Agroinversiones Chota</div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px">
+        <div>
+          <div><strong>Cliente:</strong> <span id="rCliente"></span></div>
+          <div><strong>Documento:</strong> <span id="rDocumento"></span></div>
+          <div><strong>Vendedor:</strong> <span id="rVendedor"></span></div>
+        </div>
+        <div style="text-align:right">
+          <div><strong>Fecha:</strong> <span id="rFecha"></span></div>
+          <div><strong>Número:</strong> <span id="rNumero"></span></div>
+          <div><strong>Condición:</strong> <span id="rCond"></span></div>
+        </div>
+      </div>
+
+      <table id="rItems" style="margin-top:12px">
+        <thead>
+          <tr><th>Código</th><th>Descripción</th><th>Cant.</th><th>U.Med</th><th>Precio</th><th>Importe</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div style="display:flex;justify-content:space-between;margin-top:12px;align-items:center">
+        <div style="width:60%">
+          <div><strong>Observaciones:</strong> <span id="rObserv"></span></div>
+          <div style="margin-top:8px"><strong>Total en letras:</strong> <span id="rTotalLetras"></span></div>
+        </div>
+        <div style="width:36%">
+          <div style="border:1px solid #eee;padding:8px;border-radius:6px">
+            <div style="display:flex;justify-content:space-between"><div>Subtotal</div><div id="rSubtotal">0.00</div></div>
+            <div style="display:flex;justify-content:space-between"><div>IGV (18%)</div><div id="rIgv">0.00</div></div>
+            <div style="display:flex;justify-content:space-between;font-weight:700;margin-top:6px"><div>Total</div><div id="rTotal">0.00</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="printBtn" class="btn-print">Imprimir</button>
+        <button id="hideReceipt" class="secondary">Ocultar</button>
+      </div>
+    </div>
+
+    <div class="muted">Agroinversiones Chota cosechando mayores ganancias</div>
+  </div>
+
+  <script>
+    // Utilidades
+    function formatMoney(n){return Number(n).toFixed(2)}
+
+    function numToWordsES(n){
+      // simple converter for numbers up to millions (for receipts)
+      const unidades = ['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve']
+      const especiales = ['diez','once','doce','trece','catorce','quince','dieciseis','diecisiete','dieciocho','diecinueve']
+      const decenas = ['','','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa']
+      const centenas = ['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos']
+
+      if(n===0) return 'cero'
+      if(n===100) return 'cien'
+      let words = ''
+      if(n>=1000){
+        let miles = Math.floor(n/1000)
+        if(miles===1) words += 'mil '
+        else words += numToWordsES(miles)+' mil '
+        n = n%1000
+      }
+      if(n>=100){
+        let c = Math.floor(n/100)
+        words += centenas[c] + ' '
+        n = n%100
+      }
+      if(n>=20){
+        let d = Math.floor(n/10)
+        words += decenas[d]
+        if(n%10>0){
+          if(d===2) words = words.replace('veinte','veinti'+unidades[n%10])
+          else words += ' y '+unidades[n%10]
+        }
+        words += ' '
+      }else if(n>=10){
+        words += especiales[n-10] + ' '
+      }else if(n>0){
+        words += unidades[n] + ' '
+      }
+      return words.trim()
+    }
+
+    function numeroEnLetras(total){
+      const entero = Math.floor(total)
+      const cent = Math.round((total - entero)*100)
+      let letras = numToWordsES(entero)
+      if(!letras) letras='cero'
+      letras = letras.replace(/\s+/g,' ').trim()
+      return letras.toUpperCase() + ' CON ' + String(cent).padStart(2,'0') + '/100 SOLES'
+    }
+
+    // Manejo items
+    const tbody = document.querySelector('#itemsTable tbody')
+    function addRow(data){
+      const tr = document.createElement('tr')
+      tr.innerHTML = `
+        <td><input class="cod" value="${data?.cod||generateCode()}"/></td>
+        <td><input class="desc" value="${data?.desc||''}"/></td>
+        <td><input class="cant" type="number" min="0" step="1" value="${data?.cant||1}"/></td>
+        <td><input class="umed" value="${data?.umed||'UND'}"/></td>
+        <td><input class="precio" type="number" min="0" step="0.01" value="${data?.precio||0}"/></td>
+        <td class="right importe">0.00</td>
+        <td><button class="remove">X</button></td>`
+      tbody.appendChild(tr)
+      attachRowEvents(tr)
+      recalc()
+    }
+
+    function attachRowEvents(tr){
+      tr.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',recalc))
+      tr.querySelector('.remove').addEventListener('click',()=>{tr.remove();recalc()})
+    }
+
+    function generateCode(){
+      // simple incremental code using timestamp
+      return 'P'+String(Date.now()).slice(-6)
+    }
+
+    function recalc(){
+      let subtotal=0
+      tbody.querySelectorAll('tr').forEach(tr=>{
+        const cant = Number(tr.querySelector('.cant').value)||0
+        const precio = Number(tr.querySelector('.precio').value)||0
+        const imp = cant*precio
+        tr.querySelector('.importe').textContent = formatMoney(imp)
+        subtotal += imp
+      })
+      const igv = subtotal*0.18
+      const total = subtotal + igv
+      document.getElementById('subtotal').textContent = formatMoney(subtotal)
+      document.getElementById('igv').textContent = formatMoney(igv)
+      document.getElementById('total').textContent = formatMoney(total)
+      document.getElementById('totalEnLetras').textContent = numeroEnLetras(total)
+    }
+
+    // Inicial
+    document.getElementById('fecha').valueAsDate = new Date()
+    document.getElementById('addItem').addEventListener('click', (e)=>{e.preventDefault(); addRow()})
+    document.getElementById('clearItems').addEventListener('click', (e)=>{e.preventDefault(); tbody.innerHTML=''; recalc()})
+
+    document.getElementById('guardarLocal').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const payload = collectFormData()
+      localStorage.setItem('ultimoComprobante', JSON.stringify(payload))
+      alert('Guardado en localStorage')
+    })
+    document.getElementById('cargarLocal').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const raw = localStorage.getItem('ultimoComprobante')
+      if(!raw){alert('No hay guardado');return}
+      populateForm(JSON.parse(raw))
+    })
+
+    document.getElementById('limpiarForm').addEventListener('click', (e)=>{e.preventDefault(); if(confirm('Limpiar todo?')) resetForm()})
+
+    function collectFormData(){
+      const items = []
+      tbody.querySelectorAll('tr').forEach(tr=>{
+        items.push({cod:tr.querySelector('.cod').value, desc:tr.querySelector('.desc').value, cant:Number(tr.querySelector('.cant').value)||0, umed:tr.querySelector('.umed').value, precio:Number(tr.querySelector('.precio').value)||0})
+      })
+      return {
+        cliente:document.getElementById('cliente').value,
+        documento:document.getElementById('documento').value,
+        fecha:document.getElementById('fecha').value,
+        vendedor:document.getElementById('vendedor').value,
+        condicion:document.getElementById('condicion').value,
+        tipo:document.getElementById('tipo').value,
+        observ:document.getElementById('observ').value,
+        numero:document.getElementById('numero').value,
+        items:items
+      }
+    }
+
+    function populateForm(data){
+      document.getElementById('cliente').value=data.cliente||''
+      document.getElementById('documento').value=data.documento||''
+      if(data.fecha) document.getElementById('fecha').value=data.fecha
+      document.getElementById('vendedor').value=data.vendedor||''
+      document.getElementById('condicion').value=data.condicion||'CONTADO'
+      document.getElementById('tipo').value=data.tipo||'BOLETA'
+      document.getElementById('observ').value=data.observ||''
+      document.getElementById('numero').value=data.numero||''
+      tbody.innerHTML=''
+      (data.items||[]).forEach(i=>addRow(i))
+      recalc()
+    }
+
+    function resetForm(){
+      document.getElementById('mainForm').reset();
+      tbody.innerHTML='';
+      document.getElementById('fecha').valueAsDate=new Date();
+      recalc();
+    }
+
+    // Generar comprobante
+    document.getElementById('generar').addEventListener('click',(e)=>{
+      e.preventDefault();
+      const data = collectFormData()
+      if(!data.cliente){alert('Ingrese cliente');return}
+      if(data.items.length===0){alert('Añada al menos un item');return}
+      showReceipt(data)
+    })
+
+    function showReceipt(data){
+      document.getElementById('receiptArea').style.display='block'
+      document.getElementById('recTitle').textContent = data.tipo
+      document.getElementById('rCliente').textContent = data.cliente
+      document.getElementById('rDocumento').textContent = data.documento
+      document.getElementById('rVendedor').textContent = data.vendedor
+      document.getElementById('rFecha').textContent = data.fecha
+      document.getElementById('rNumero').textContent = data.numero
+      document.getElementById('rCond').textContent = data.condicion
+      document.getElementById('rObserv').textContent = data.observ
+
+      const tbodyR = document.querySelector('#rItems tbody')
+      tbodyR.innerHTML=''
+      let subtotal=0
+      data.items.forEach(it=>{
+        const tr = document.createElement('tr')
+        const imp = it.cant * it.precio
+        subtotal += imp
+        tr.innerHTML = `<td>${it.cod}</td><td>${it.desc}</td><td>${it.cant}</td><td>${it.umed}</td><td class="right">${formatMoney(it.precio)}</td><td class="right">${formatMoney(imp)}</td>`
+        tbodyR.appendChild(tr)
+      })
+      const igv = subtotal*0.18
+      const total = subtotal + igv
+      document.getElementById('rSubtotal').textContent = formatMoney(subtotal)
+      document.getElementById('rIgv').textContent = formatMoney(igv)
+      document.getElementById('rTotal').textContent = formatMoney(total)
+      document.getElementById('rTotalLetras').textContent = numeroEnLetras(total)
+
+      document.getElementById('rTotal').scrollIntoView({behavior:'smooth'})
+    }
+
+    document.getElementById('hideReceipt').addEventListener('click',()=>document.getElementById('receiptArea').style.display='none')
+    document.getElementById('printBtn').addEventListener('click',()=>{
+      window.print()
+    })
+
+    
+  </script>
+</body>
+</html>
